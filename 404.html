@@ -42,6 +42,26 @@ input[type=range]{width:100%;margin:6px 0 2px;accent-color:#5ad1ff;height:28px}
 .btn.pri{background:#1c6f93;border-color:#2f8fb8}
 .btn.on,.chipb.on{background:#1c6f93;border-color:#5ad1ff}
 .btn[disabled]{opacity:.45}
+.figsv{margin:0 0 12px;background:var(--cv);border:1px solid var(--ln);border-radius:12px;padding:8px}.figsv svg{display:block}.figcap{font-size:12px;color:var(--dm);margin-top:4px}
+.sg{border-bottom:1px dotted var(--ac);text-decoration:none;cursor:help}
+.sg:focus{outline:2px solid var(--ac);outline-offset:1px}
+#sgbtn{position:fixed;top:8px;right:8px;z-index:8;background:var(--p2);color:var(--ac);border:1px solid var(--ln);border-radius:16px;padding:4px 11px;font:600 12px/18px -apple-system,system-ui,sans-serif;opacity:.92}
+#sgpop{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;background:var(--p);border:1px solid var(--ac);border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px #000a;display:none;max-width:560px;margin:0 auto}
+#sgpop .sgh{display:flex;justify-content:space-between;align-items:center}
+#sgpop .sgh b{font-size:20px;color:var(--ac)}
+#sgpop .sgd{color:var(--dm);font-size:13px;margin-top:2px}
+#sgpop p{margin:8px 0;font-size:15px}
+#sgpop button,#sgsheet button{background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:6px 12px;font:inherit}
+#sgpop #sgx{font-size:20px;line-height:1;padding:2px 10px}
+#sgsheet{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;overflow:auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
+#sgsheet .sgbar{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}
+#sgsheet input{width:100%;box-sizing:border-box;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font:16px system-ui;margin-bottom:8px}
+#sgsheet .sgleg{font-size:12px;color:var(--dm);margin-bottom:10px}
+#sgsheet .sgi{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+#sgsheet .sgi b{color:var(--ac);font-size:17px;margin-right:8px}
+#sgsheet .sgi span{color:var(--dm);font-size:13px}
+#sgsheet .sgi p{margin:5px 0 0;font-size:14.5px}
+#sgsheet .sgn{color:var(--dm)}
 .ep{display:inline-block;min-width:18px;text-align:center;font:700 11px/16px ui-monospace,Menlo,monospace;border-radius:5px;padding:0 4px;margin:0 3px;vertical-align:1px;color:#0b0f1a}
 .epE{background:#6be3a4}.epM{background:#5ad1ff}.epH{background:#ffc861}.epS{background:#ff9ab0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--dm);margin:8px 0}
@@ -300,6 +320,169 @@ function makeIcon() {
     var l = mk('link'); l.rel = 'apple-touch-icon'; l.href = c.toDataURL('image/png');
     document.head.appendChild(l);
   } catch (e) { }
+}
+
+/* ========== DICCIONARIO DE SIGLAS ========== */
+/* [sigla, desarrollo, explicación breve] */
+var SIGLAS = [
+  ['ΛCDM', 'Lambda–materia oscura fría (Lambda–Cold Dark Matter)', 'El modelo estándar de la cosmología: un universo con constante cosmológica Λ (energía oscura) y materia oscura fría. Explica bien el fondo cósmico de microondas y la expansión.'],
+  ['AdS', 'Anti-de Sitter', 'Espacio con curvatura negativa y constante cosmológica negativa. Es el escenario donde la correspondencia AdS/CFT está mejor comprobada, aunque nuestro universo no es así.'],
+  ['AdS/CFT', 'Correspondencia anti-de Sitter / teoría de campos conforme', 'Equivalencia conjeturada (Maldacena, 1997) entre una gravedad cuántica en un espacio AdS y una teoría cuántica de campos sin gravedad en su frontera. Es la base de la holografía.'],
+  ['ATLAS', 'A Toroidal LHC ApparatuS', 'Uno de los dos grandes detectores generalistas del LHC. Junto con CMS anunció el bosón de Higgs en 2012.'],
+  ['BAO', 'Oscilaciones acústicas de bariones', 'Huella de ondas sonoras del universo primitivo en la distribución de galaxias. Sirve como regla para medir distancias y la expansión.'],
+  ['CERN', 'Organización Europea para la Investigación Nuclear', 'Laboratorio de física de partículas cerca de Ginebra. Aloja el LHC.'],
+  ['CFT', 'Teoría de campos conforme', 'Teoría cuántica de campos con invariancia de escala. Es el lado «sin gravedad» de AdS/CFT.'],
+  ['CHSH', 'Clauser–Horne–Shimony–Holt', 'Desigualdad cuyo valor máximo con física clásica es 2. Los experimentos con partículas entrelazadas la superan (límite cuántico 2√2 ≈ 2,83), lo que descarta variables ocultas locales.'],
+  ['CMB', 'Fondo cósmico de microondas (Cosmic Microwave Background)', 'La luz más antigua, liberada unos 380 000 años tras el Big Bang. Hoy llega como microondas a 2,725 K.'],
+  ['CMS', 'Compact Muon Solenoid', 'El otro gran detector generalista del LHC, que con ATLAS descubrió el bosón de Higgs.'],
+  ['CODATA', 'Comité de Datos para la Ciencia y la Tecnología', 'Organismo que publica los valores recomendados de las constantes físicas.'],
+  ['CSL', 'Localización espontánea continua (Continuous Spontaneous Localization)', 'Modelo en que la función de onda colapsa de forma espontánea y más rápido cuanto mayor es el objeto. Es una propuesta que los experimentos acotan, no una teoría confirmada.'],
+  ['CTA', 'Cherenkov Telescope Array', 'Red de telescopios de rayos gamma de muy alta energía, en construcción.'],
+  ['DESI', 'Instrumento Espectroscópico de Energía Oscura', 'Cartografía millones de galaxias y cuásares para medir cómo ha crecido la expansión del universo.'],
+  ['DUNE', 'Deep Underground Neutrino Experiment', 'Experimento de neutrinos en Estados Unidos, que también puede buscar la desintegración del protón.'],
+  ['EHT', 'Event Horizon Telescope', 'Red de radiotelescopios que obtuvo la imagen de la sombra de los agujeros negros de M87 (2019) y de la Vía Láctea (2022).'],
+  ['EPR', 'Einstein–Podolsky–Rosen', 'Par de partículas entrelazadas: sus medidas están correlacionadas aunque estén lejos. Viene del artículo de 1935.'],
+  ['ER', 'Einstein–Rosen', 'El puente de Einstein–Rosen es la geometría de «gusano» que une dos lados de un agujero negro eterno.'],
+  ['ER=EPR', 'Einstein–Rosen = Einstein–Podolsky–Rosen', 'Conjetura de Maldacena y Susskind (2013): el entrelazamiento y los puentes de gusano serían dos descripciones de lo mismo. Hipótesis, no probada.'],
+  ['FCC', 'Future Circular Collider', 'Proyecto de colisionador del CERN de unos 91 km de circunferencia.'],
+  ['GeV', 'gigaelectronvoltio (10⁹ eV)', 'Unidad de energía. Por E = mc², el protón pesa ≈ 0,94 GeV.'],
+  ['GPS', 'Sistema de posicionamiento global', 'Sin las correcciones de la relatividad especial y general, sus relojes se desajustarían en pocos minutos y el error crecería kilómetros al día.'],
+  ['GRANIT', 'GRAvitational Neutron Interferometric Test', 'Experimento de Grenoble con neutrones ultrafríos que rebotan sobre un espejo. Mide los niveles de energía cuánticos de la gravedad.'],
+  ['GRB', 'Estallido de rayos gamma (Gamma-Ray Burst)', 'Explosión lejana que emite rayos gamma en milisegundos o segundos. Se usa para comprobar si fotones de distinta energía viajan igual.'],
+  ['GRW', 'Ghirardi–Rimini–Weber', 'Primer modelo de colapso espontáneo de la función de onda (1986).'],
+  ['IIA', 'Teoría de supercuerdas tipo IIA', 'Una de las cinco teorías de supercuerdas; todas serían límites de la teoría M.'],
+  ['IIB', 'Teoría de supercuerdas tipo IIB', 'Otra de las cinco teorías de supercuerdas; es la de AdS/CFT.'],
+  ['KAGRA', 'Detector japonés de ondas gravitacionales', 'Interferómetro subterráneo y criogénico, parte de la red con LIGO y Virgo.'],
+  ['KKLT', 'Kachru–Kallosh–Linde–Trivedi', 'Construcción de 2003 de vacíos de cuerdas con constante cosmológica positiva. Forma parte del «paisaje» y está debatida.'],
+  ['KSS', 'Kovtun–Son–Starinets', 'Cota conjeturada para la viscosidad: η/s ≥ ħ/(4π k_B). Los fluidos más perfectos conocidos quedan cerca de ella.'],
+  ['LHAASO', 'Large High Altitude Air Shower Observatory', 'Observatorio chino de rayos gamma y rayos cósmicos de energías muy altas.'],
+  ['LHC', 'Gran Colisionador de Hadrones (Large Hadron Collider)', 'Colisionador de protones del CERN, de 27 km de circunferencia. Detectó el bosón de Higgs en 2012.'],
+  ['LIGO', 'Laser Interferometer Gravitational-wave Observatory', 'Interferómetros láser de EE. UU. que detectaron la primera onda gravitacional (2015).'],
+  ['LISA', 'Laser Interferometer Space Antenna', 'Misión espacial de la ESA para detectar ondas gravitacionales de baja frecuencia, prevista para los años 2030.'],
+  ['LQC', 'Cosmología cuántica de lazos (Loop Quantum Cosmology)', 'Aplica la gravedad cuántica de lazos al universo entero. En sus modelos la singularidad se sustituye por un rebote.'],
+  ['MeV', 'megaelectronvoltio (10⁶ eV)', 'Unidad de energía. El electrón pesa ≈ 0,511 MeV.'],
+  ['PTA', 'Red de cronometraje de púlsares (Pulsar Timing Array)', 'Usa la regularidad de muchos púlsares como relojes para detectar ondas gravitacionales de frecuencias muy bajas.'],
+  ['QCD', 'Cromodinámica cuántica', 'Teoría de la interacción fuerte entre quarks y gluones.'],
+  ['QFT', 'Teoría cuántica de campos', 'Marco que une mecánica cuántica y relatividad especial; describe el Modelo Estándar.'],
+  ['QG', 'Gravedad cuántica (Quantum Gravity)', 'Teoría aún sin formular completa que uniría la relatividad general y la cuántica. E_QG es la energía a la que sus efectos serían apreciables.'],
+  ['RG', 'Relatividad general', 'La teoría de la gravedad de Einstein (1915): la gravedad es la curvatura del espacio-tiempo.'],
+  ['RHIC', 'Relativistic Heavy Ion Collider', 'Colisionador de iones pesados de Brookhaven (EE. UU.). Produjo un plasma de quarks y gluones casi perfecto.'],
+  ['SI', 'Sistema Internacional de Unidades', 'Desde 2019 está definido fijando los valores exactos de siete constantes.'],
+  ['SYK', 'Sachdev–Ye–Kitaev', 'Modelo de muchas partículas con interacciones aleatorias de cuatro cuerpos. Es resoluble y se comporta como un agujero negro en una gravedad de dos dimensiones; por eso se usa para simular gusanos en un ordenador cuántico.'],
+  ['TeV', 'teraelectronvoltio (10¹² eV)', 'Unidad de energía. El LHC colisiona protones a unos 13,6 TeV.'],
+  ['TFD', 'Estado doble térmico (Thermofield Double)', 'Estado entrelazado de dos sistemas idénticos que, mirados por separado, parecen en equilibrio térmico. Equivale a un agujero negro eterno con dos lados.']
+];
+var SGMAP = {}, SGRE = null;
+function sgInit() {
+  var ks = [], i;
+  for (i = 0; i < SIGLAS.length; i++) { SGMAP[SIGLAS[i][0]] = SIGLAS[i]; ks.push(SIGLAS[i][0]); }
+  ks.sort(function (a, b) { return b.length - a.length; });
+  for (i = 0; i < ks.length; i++) { ks[i] = ks[i].replace(/[\/=.*+?^${}()|[\]\\]/g, '\\$&'); }
+  SGRE = ks.join('|');
+}
+function sgIsW(ch) { return !!ch && /[A-Za-zÀ-ÿΑ-Ωα-ω0-9_]/.test(ch); }
+function sgSkip(n) {
+  while (n && n !== document.body) {
+    if (n.nodeType === 1) {
+      var t = String(n.tagName).toUpperCase();
+      if (t === 'BUTTON' || t === 'SCRIPT' || t === 'STYLE' || t === 'CANVAS' || t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA' || t === 'NAV' || t === 'SVG' || t === 'ABBR' || t === 'A' || t === 'H1') { return true; }
+      if (n.id === 'sgsheet' || n.id === 'sgpop' || n.id === 'sgbtn') { return true; }
+      var c = n.className;
+      if (typeof c === 'string' && /(^|\s)(opt|ep|sg)(\s|$)/.test(c)) { return true; }
+    }
+    n = n.parentNode;
+  }
+  return false;
+}
+function sgWrap(root) {
+  if (!SGRE) { sgInit(); }
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), list = [], n;
+  while ((n = w.nextNode())) { if (n.nodeValue.length > 1 && !sgSkip(n.parentNode)) { list.push(n); } }
+  for (var i = 0; i < list.length; i++) {
+    var tx = list[i].nodeValue, re = new RegExp(SGRE, 'g'), m, last = 0, frag = null;
+    while ((m = re.exec(tx))) {
+      var a = m.index, b = a + m[0].length;
+      if (sgIsW(tx.charAt(a - 1)) || sgIsW(tx.charAt(b))) { re.lastIndex = a + 1; continue; }
+      if (!frag) { frag = document.createDocumentFragment(); }
+      if (a > last) { frag.appendChild(document.createTextNode(tx.slice(last, a))); }
+      var ab = document.createElement('abbr');
+      ab.className = 'sg'; ab.setAttribute('data-sg', m[0]); ab.tabIndex = 0; ab.setAttribute('role', 'button');
+      ab.title = SGMAP[m[0]][1]; ab.textContent = m[0];
+      frag.appendChild(ab); last = b;
+    }
+    if (frag) {
+      if (last < tx.length) { frag.appendChild(document.createTextNode(tx.slice(last))); }
+      list[i].parentNode.replaceChild(frag, list[i]);
+    }
+  }
+}
+var sgTimer = null, sgObs = null, sgPop = null, sgSheet = null;
+function sgRun() {
+  sgTimer = null;
+  var app = document.getElementById('app');
+  if (!app) { return; }
+  if (sgObs) { sgObs.disconnect(); }
+  try { sgWrap(app); } catch (e) { }
+  if (sgObs) { sgObs.observe(app, { childList: true, subtree: true, characterData: true }); }
+}
+function sgSoon() { if (!sgTimer) { sgTimer = window.setTimeout(sgRun, 120); } }
+function sgClosePop() { if (sgPop) { sgPop.style.display = 'none'; } }
+function sgShow(key) {
+  var d = SGMAP[key];
+  if (!d) { return; }
+  if (!sgPop) {
+    sgPop = mk('div', null, null, document.body);
+    sgPop.id = 'sgpop';
+  }
+  sgPop.innerHTML = '<div class="sgh"><b>' + key + '</b><button type="button" id="sgx" aria-label="Cerrar">×</button></div><div class="sgd">' + d[1] + '</div><p>' + d[2] + '</p><button type="button" id="sgmore">Ver el diccionario</button>';
+  sgPop.style.display = 'block';
+  document.getElementById('sgx').addEventListener('click', sgClosePop);
+  document.getElementById('sgmore').addEventListener('click', function () { sgClosePop(); sgOpen(key); });
+}
+function sgList(q) {
+  var h = '', i, d, n = 0, t = q.toLowerCase();
+  for (i = 0; i < SIGLAS.length; i++) {
+    d = SIGLAS[i];
+    if (!t || (d[0] + ' ' + d[1] + ' ' + d[2]).toLowerCase().indexOf(t) >= 0) {
+      h += '<div class="sgi"><b>' + d[0] + '</b><span>' + d[1] + '</span><p>' + d[2] + '</p></div>'; n++;
+    }
+  }
+  return n ? h : '<p class="sgn">Ninguna sigla coincide.</p>';
+}
+function sgOpen(q) {
+  if (!sgSheet) {
+    sgSheet = mk('div', null, null, document.body);
+    sgSheet.id = 'sgsheet';
+    sgSheet.innerHTML = '<div class="sgbar"><b>Diccionario de siglas</b><button type="button" id="sgcl" aria-label="Cerrar el diccionario">×</button></div>' +
+      '<input id="sgq" type="search" placeholder="Buscar sigla o palabra" aria-label="Buscar en el diccionario">' +
+      '<div class="sgleg"><span class="ep epE">E</span>establecido · <span class="ep epM">M</span>modelo con apoyo · <span class="ep epH">H</span>hipótesis · <span class="ep epS">S</span>especulación</div>' +
+      '<div id="sgl"></div>';
+    document.getElementById('sgcl').addEventListener('click', function () { sgSheet.style.display = 'none'; });
+    document.getElementById('sgq').addEventListener('input', function () { document.getElementById('sgl').innerHTML = sgList(this.value); });
+  }
+  var inp = document.getElementById('sgq');
+  inp.value = q || '';
+  document.getElementById('sgl').innerHTML = sgList(q || '');
+  sgSheet.style.display = 'block';
+  document.getElementById('sgl').scrollTop = 0;
+}
+function sgBoot() {
+  var b = mk('button', null, 'Siglas', document.body);
+  b.id = 'sgbtn'; b.type = 'button'; b.setAttribute('aria-label', 'Abrir el diccionario de siglas');
+  b.addEventListener('click', function () { sgOpen(''); });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('sg')) { e.preventDefault(); e.stopPropagation(); sgShow(t.getAttribute('data-sg')); return; }
+    if (sgPop && sgPop.style.display === 'block' && !(sgPop.contains && sgPop.contains(t))) { sgClosePop(); }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('sg')) { e.preventDefault(); sgShow(t.getAttribute('data-sg')); }
+    if (e.key === 'Escape') { sgClosePop(); if (sgSheet) { sgSheet.style.display = 'none'; } }
+  });
+  var app = document.getElementById('app');
+  if (window.MutationObserver && app) { sgObs = new MutationObserver(sgSoon); }
+  sgRun();
 }
 
 /* ========== MAPA ========== */
@@ -2206,7 +2389,7 @@ function sceneFundam(box) {
 }
 
 /* H · gusano de 9 qubits (Jafferis y col. 2022; simulación propia del protocolo ideal) */
-function sceneGusano(box) {
+function sceneGusanoLab(box) {
   var cv = mkCanvas(box, 210, false);
   var M = [0.077, 0.123, 0.186, 0.258, 0.328, 0.382, 0.408, 0.404, 0.374, 0.326, 0.267, 0.203, 0.14, 0.085, 0.045, 0.023, 0.019, 0.028, 0.041, 0.053, 0.056], P = [0.071, 0.106, 0.134, 0.145, 0.137, 0.116, 0.089, 0.064, 0.046, 0.034, 0.026, 0.021, 0.016, 0.013, 0.011, 0.01, 0.01, 0.009, 0.007, 0.006, 0.006];
   function ip(a, t) { var i = Math.min(19, Math.floor(t * 2)), f = t * 2 - i; return a[i] + (a[i + 1] - a[i]) * f; }
@@ -2226,6 +2409,180 @@ function sceneGusano(box) {
   };
   upd();
 }
+
+/* K · figuras propias (SVG, español). Dibujos originales, no reproducen imágenes de terceros */
+function figSVG(box, svg, cap) {
+  var d = mk('div', 'figsv', svg + '<div class="figcap">' + cap + '</div>');
+  box.insertBefore(d, box.firstChild);
+}
+var FS = 'font-family="-apple-system,system-ui,sans-serif" font-size="11"';
+function figCurv(box) {
+  var s = '<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Tres geometrías: esfera, plano y silla">' +
+    '<g fill="none" stroke-width="1.6">' +
+    '<circle cx="60" cy="62" r="42" stroke="#5ad1ff"/><ellipse cx="60" cy="62" rx="42" ry="12" stroke="#263150"/>' +
+    '<path d="M38 40 L86 48 L56 90 Z" stroke="#ffc861"/>' +
+    '<path d="M160 36 L240 36 L226 92 L146 92 Z" stroke="#6be3a4"/>' +
+    '<path d="M168 70 L212 48 L200 82 Z" stroke="#ffc861"/>' +
+    '<path d="M270 40 C300 70 330 70 350 40 M262 90 C292 62 322 62 342 90 M270 40 L262 90 M350 40 L342 90" stroke="#a98bff"/>' +
+    '<path d="M285 50 L330 52 L308 84 Z" stroke="#ffc861"/></g>' +
+    '<g ' + FS + ' fill="#9aa7c2" text-anchor="middle"><text x="60" y="122">Esfera (curvatura +)</text><text x="60" y="138" fill="#ffc861">ángulos suman &gt; 180°</text>' +
+    '<text x="193" y="122">Plano (0)</text><text x="193" y="138" fill="#ffc861">suman = 180°</text>' +
+    '<text x="306" y="122">Silla (−)</text><text x="306" y="138" fill="#ffc861">suman &lt; 180°</text></g></svg>';
+  figSVG(box, s, 'Misma figura, tres geometrías: la suma de los ángulos de un triángulo delata la curvatura del espacio.');
+}
+function figCono(box) {
+  var s = '<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Cono de luz">' +
+    '<g stroke-width="1.6" fill="none"><path d="M180 90 L90 10 M180 90 L270 10 M180 90 L90 170 M180 90 L270 170" stroke="#ffc861"/>' +
+    '<ellipse cx="180" cy="20" rx="70" ry="8" stroke="#ffc861" stroke-dasharray="3 3"/>' +
+    '<path d="M180 90 C176 60 182 40 180 14" stroke="#5ad1ff" stroke-width="2"/>' +
+    '<path d="M180 90 C230 60 250 40 262 12" stroke="#ff7a8a" stroke-dasharray="4 3" stroke-width="2"/></g>' +
+    '<g ' + FS + ' fill="#9aa7c2"><text x="188" y="94" fill="#e6ebf5">Aquí y ahora</text>' +
+    '<text x="180" y="8" fill="#ffc861" text-anchor="middle">Futuro</text><text x="180" y="168" fill="#ffc861" text-anchor="middle">Pasado</text>' +
+    '<text x="300" y="92" text-anchor="middle">Inaccesible</text><text x="60" y="92" text-anchor="middle">Inaccesible</text>' +
+    '<text x="150" y="66" fill="#5ad1ff" text-anchor="end">cuerpo con masa</text></g></svg>';
+  figSVG(box, s, 'El cono de luz marca lo que un suceso puede alcanzar. Nada con masa sale de él (línea azul); ir más rápido que la luz (rosa discontinua) está prohibido. Por eso un horizonte corta la comunicación.');
+}
+function figHiggs(box) {
+  var s = '<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Potencial de Higgs">' +
+    '<g stroke="#263150"><path d="M20 130 H340 M180 20 V140"/></g>' +
+    '<path d="M60 40 C120 70 150 80 180 80 C210 80 240 70 300 40" fill="none" stroke="#9aa7c2" stroke-width="2" stroke-dasharray="4 3"/>' +
+    '<path d="M50 30 C90 120 140 130 180 78 C220 130 270 120 310 30" fill="none" stroke="#5ad1ff" stroke-width="2.2"/>' +
+    '<circle cx="180" cy="78" r="5" fill="#ff7a8a"/><circle cx="125" cy="115" r="5" fill="#6be3a4"/><circle cx="235" cy="115" r="5" fill="#6be3a4"/>' +
+    '<g ' + FS + ' fill="#9aa7c2"><text x="180" y="60" fill="#ff7a8a" text-anchor="middle">simétrico, inestable</text>' +
+    '<text x="125" y="140" text-anchor="middle" fill="#6be3a4">vacío real</text><text x="235" y="140" text-anchor="middle" fill="#6be3a4">vacío real</text>' +
+    '<text x="330" y="160" text-anchor="end">valor del campo de Higgs →</text><text x="26" y="20">energía</text>' +
+    '<text x="300" y="70" fill="#9aa7c2" text-anchor="end">‑ ‑ sin ruptura</text></g></svg>';
+  figSVG(box, s, 'Con la forma de «sombrero» el mínimo no está en cero: el campo adopta un valor y las partículas ganan masa al interactuar con él.');
+}
+function figFinales(box) {
+  var s = '<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="Destinos del universo">' +
+    '<g stroke="#263150"><path d="M30 150 H340 M30 150 V12"/></g>' +
+    '<g fill="none" stroke-width="2.2"><path d="M30 150 C60 70 110 40 170 38 C230 36 300 20 340 8" stroke="#ff7a8a"/>' +
+    '<path d="M30 150 C60 78 110 60 170 56 C240 52 300 50 340 50" stroke="#5ad1ff"/>' +
+    '<path d="M30 150 C70 60 120 38 170 44 C230 50 270 90 330 150" stroke="#ffc861"/>' +
+    '<path d="M30 40 C70 70 100 125 170 128 C230 130 290 70 340 24" stroke="#a98bff" stroke-dasharray="5 3"/></g>' +
+    '<g ' + FS + '><text x="40" y="172" fill="#ff7a8a">━ Gran desgarro (w &lt; −1)</text>' +
+    '<text x="200" y="172" fill="#5ad1ff">━ Expansión eterna</text>' +
+    '<text x="40" y="190" fill="#ffc861">━ Gran colapso</text>' +
+    '<text x="200" y="190" fill="#a98bff">┅ Rebote (contrae y vuelve)</text>' +
+    '<text x="336" y="164" fill="#9aa7c2" text-anchor="end">tiempo →</text><text x="36" y="20" fill="#9aa7c2">tamaño</text></g></svg>';
+  figSVG(box, s, 'Cuatro formas de que el tamaño del universo evolucione. Cuál ocurre depende de la energía oscura y de la curvatura. El rebote es hipotético.');
+}
+
+function figBH(box) {
+  var s = '<svg viewBox="0 0 360 205" width="100%" role="img" aria-label="Anatomía de un agujero negro">' +
+    '<ellipse cx="180" cy="62" rx="150" ry="13" fill="rgba(255,200,97,.10)" stroke="#ffc861" stroke-width="1.4"/>' +
+    '<circle cx="180" cy="62" r="54" fill="none" stroke="#a98bff" stroke-dasharray="4 3"/>' +
+    '<circle cx="180" cy="62" r="27" fill="none" stroke="#5ad1ff" stroke-dasharray="2 3"/>' +
+    '<circle cx="180" cy="62" r="18" fill="#05070d" stroke="#ff7a8a" stroke-width="2"/>' +
+    '<circle cx="180" cy="62" r="2" fill="#ffffff"/>' +
+    '<g ' + FS + '><text x="20" y="136" fill="#ff7a8a">━ Horizonte de sucesos (r = 2GM/c²): de aquí no se vuelve</text>' +
+    '<text x="20" y="152" fill="#5ad1ff">┅ Esfera de fotones (1,5 × el radio del horizonte)</text>' +
+    '<text x="20" y="168" fill="#a98bff">┅ Última órbita estable (3 × el radio, sin giro)</text>' +
+    '<text x="20" y="184" fill="#ffc861">━ Disco de acreción: gas que cae y brilla</text>' +
+    '<text x="20" y="200" fill="#e6ebf5">· Singularidad: donde la relatividad general deja de valer</text></g></svg>';
+  figSVG(box, s, 'Esquema para un agujero sin rotación (Schwarzschild). Radios proporcionales; el disco real es más complejo.');
+}
+function figHawk(box) {
+  var s = '<svg viewBox="0 0 360 160" width="100%" role="img" aria-label="Radiación de Hawking">' +
+    '<circle cx="110" cy="100" r="50" fill="#05070d" stroke="#ff7a8a" stroke-width="2"/>' +
+    '<g fill="none" stroke-width="2"><path d="M146 58 C190 40 240 30 300 22" stroke="#6be3a4"/><path d="M146 58 C140 70 130 76 124 80" stroke="#ffc861"/></g>' +
+    '<circle cx="146" cy="58" r="3" fill="#e6ebf5"/>' +
+    '<path d="M300 22 l-9 1 M300 22 l-6 7" stroke="#6be3a4" stroke-width="2"/><path d="M124 80 l1 -8 M124 80 l8 -2" stroke="#ffc861" stroke-width="2"/>' +
+    '<g ' + FS + '><text x="110" y="106" fill="#ff7a8a" text-anchor="middle">horizonte</text>' +
+    '<text x="352" y="56" fill="#6be3a4" text-anchor="end">escapa: radiación de Hawking</text>' +
+    '<text x="190" y="108" fill="#ffc861">cae: el agujero pierde masa</text>' +
+    '<text x="138" y="52" fill="#e6ebf5" text-anchor="end">pareja cuántica</text></g></svg>';
+  figSVG(box, s, 'Imagen heurística: una pareja de partículas nace junto al horizonte y una escapa. El cálculo real es teoría cuántica de campos en espacio curvo. La radiación no se ha observado.');
+}
+function figBits(box) {
+  var s = '<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Principio holográfico">' +
+    '<circle cx="80" cy="75" r="56" fill="rgba(90,209,255,.07)" stroke="#5ad1ff" stroke-width="2"/>' +
+    '<g fill="none" stroke="#263150"><ellipse cx="80" cy="75" rx="56" ry="18"/><ellipse cx="80" cy="75" rx="18" ry="56"/><ellipse cx="80" cy="75" rx="38" ry="56"/><ellipse cx="80" cy="75" rx="56" ry="38"/></g>' +
+    '<g ' + FS + ' fill="#9aa7c2"><text x="160" y="40" fill="#e6ebf5">Máximo de información</text>' +
+    '<text x="160" y="58" fill="#5ad1ff">proporcional al área,</text><text x="160" y="74" fill="#5ad1ff">no al volumen</text>' +
+    '<text x="160" y="98">S = A / (4 ℓP²)</text>' +
+    '<text x="160" y="116">≈ 1 bit por cada 2,8 áreas de Planck</text>' +
+    '<text x="160" y="134" fill="#ffc861">Hipótesis, no probada</text></g></svg>';
+  figSVG(box, s, 'La superficie, no el interior, fija cuánta información cabe. La cifra de bits sale de dividir por 4 ln 2 ≈ 2,77.');
+}
+function figERE(box) {
+  var s = '<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="ER igual EPR">' +
+    '<circle cx="60" cy="90" r="26" fill="#05070d" stroke="#ff7a8a" stroke-width="2"/><circle cx="300" cy="90" r="26" fill="#05070d" stroke="#ff7a8a" stroke-width="2"/>' +
+    '<path d="M84 80 C130 100 230 100 276 80 M84 100 C130 120 230 120 276 100" fill="none" stroke="#5ad1ff" stroke-width="2"/>' +
+    '<path d="M60 60 C100 20 260 20 300 60" fill="none" stroke="#a98bff" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<g ' + FS + ' text-anchor="middle"><text x="180" y="18" fill="#a98bff">EPR: entrelazamiento</text><text x="180" y="142" fill="#5ad1ff">ER: puente (garganta) entre los dos lados</text>' +
+    '<text x="60" y="94" fill="#9aa7c2">A</text><text x="300" y="94" fill="#9aa7c2">B</text></g></svg>';
+  figSVG(box, s, 'Conjetura: dos agujeros negros muy entrelazados serían los dos extremos de un puente. Es una hipótesis; no se ha probado.');
+}
+function figEmb(box) {
+  var s = '<svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Diagrama de inmersión de un agujero de gusano">' +
+    '<g fill="none" stroke-width="2"><ellipse cx="180" cy="26" rx="130" ry="12" stroke="#6be3a4"/><ellipse cx="180" cy="162" rx="130" ry="12" stroke="#a98bff"/>' +
+    '<path d="M50 22 C110 45 125 70 125 92 C125 114 110 140 50 162" stroke="#e6ebf5"/><path d="M310 22 C250 45 235 70 235 92 C235 114 250 140 310 162" stroke="#e6ebf5"/>' +
+    '<ellipse cx="180" cy="92" rx="55" ry="8" stroke="#ffc861" stroke-dasharray="4 3"/></g>' +
+    '<g ' + FS + '><text x="180" y="9" fill="#6be3a4" text-anchor="middle">Universo A</text><text x="180" y="186" fill="#a98bff" text-anchor="middle">Universo B</text>' +
+    '<text x="180" y="116" fill="#ffc861" text-anchor="middle">garganta</text></g></svg>';
+  figSVG(box, s, 'Diagrama de inmersión: se dibuja solo el espacio en un instante, como una superficie curva. La garganta une dos regiones.');
+}
+function figCTC(box) {
+  var s = '<svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Curva cerrada de tipo tiempo">' +
+    '<g stroke="#263150"><path d="M20 175 H340 M20 175 V8"/></g>' +
+    '<g stroke-width="3" stroke="#e6ebf5"><path d="M130 24 V160"/><path d="M230 24 V160"/></g>' +
+    '<path d="M130 148 L230 36" fill="none" stroke="#5ad1ff" stroke-width="2.2"/>' +
+    '<path d="M230 36 C190 0 90 60 130 148" fill="none" stroke="#ff7a8a" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+    '<g ' + FS + '><text x="130" y="18" fill="#e6ebf5" text-anchor="middle">boca A</text><text x="230" y="18" fill="#e6ebf5" text-anchor="middle">boca B</text>' +
+    '<text x="244" y="96" fill="#5ad1ff">viaje externo</text>' +
+    '<text x="244" y="132" fill="#ff7a8a">atajo (garganta)</text>' +
+    '<text x="336" y="170" fill="#9aa7c2" text-anchor="end">espacio →</text><text x="26" y="20" fill="#9aa7c2">tiempo ↑</text></g></svg>';
+  figSVG(box, s, 'Si las bocas tienen un desfase de tiempo, el atajo devuelve al viajero antes de su salida: un bucle temporal. Es hipotético, y se cree que algún efecto cuántico lo impide.');
+}
+function figLinea(box) {
+  var T = [['Planck', -43, 50, 'start', 20], ['Inflación', -34, 102, 'start', 20], ['Núcleos ligeros', 2.5, 50, 'end', 270], ['Luz libre (380 000 años)', 13.08, 102, 'end', 326], ['Primeras estrellas', 15.5, 32, 'end', 340], ['Hoy (13 800 M años)', 17.64, 120, 'end', 352]], i, x, up, o = '';
+  for (i = 0; i < T.length; i++) {
+    x = 20 + (T[i][1] + 43) / 60.64 * 320; up = T[i][2] < 74;
+    o += '<circle cx="' + x.toFixed(1) + '" cy="74" r="4" fill="#5ad1ff"/><path d="M' + x.toFixed(1) + ' 74 V' + (up ? T[i][2] + 4 : T[i][2] - 11) + '" stroke="#263150"/>' +
+      '<text x="' + T[i][4] + '" y="' + T[i][2] + '" fill="#e6ebf5" text-anchor="' + T[i][3] + '">' + T[i][0] + '</text>';
+  }
+  var s = '<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Línea del tiempo cósmica"><g ' + FS + '>' +
+    '<path d="M20 74 H340" stroke="#9aa7c2" stroke-width="2"/>' + o +
+    '<text x="180" y="145" fill="#9aa7c2" text-anchor="middle">tiempo desde el Big Bang, escala logarítmica →</text></g></svg>';
+  figSVG(box, s, 'Cada marca está mucho más lejos de la anterior de lo que parece: la escala es logarítmica. Lo anterior a la inflación es hipotético.');
+}
+function figElec(box) {
+  var d = '', r, p, x, y;
+  for (r = 0; r <= 5.001; r += 0.1) { p = 4 * r * r * Math.exp(-2 * r); x = 30 + r / 5 * 300; y = 130 - p / 0.55 * 100; d += (r === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1); }
+  var s = '<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Nube del electrón en el hidrógeno"><g stroke="#263150"><path d="M30 130 H340 M30 130 V14"/></g>' +
+    '<path d="' + d + ' L330 130 L30 130 Z" fill="rgba(90,209,255,.15)"/><path d="' + d + '" fill="none" stroke="#5ad1ff" stroke-width="2.2"/>' +
+    '<path d="M90 130 V30" stroke="#ffc861" stroke-dasharray="3 3"/>' +
+    '<g ' + FS + ' fill="#9aa7c2"><text x="96" y="30" fill="#ffc861">máximo: radio de Bohr, 0,529 Å</text>' +
+    '<text x="336" y="150" text-anchor="end">distancia al protón →</text><text x="36" y="14">probabilidad de encontrarlo</text></g></svg>';
+  figSVG(box, s, 'Hidrógeno en su estado fundamental: el electrón no recorre una órbita; solo hay una probabilidad de hallarlo a cada distancia.');
+}
+function figS3(box) {
+  var s = '<svg viewBox="0 0 360 140" width="100%" role="img" aria-label="Círculo, esfera y 3-esfera">' +
+    '<g fill="none" stroke-width="2"><circle cx="62" cy="56" r="34" stroke="#6be3a4"/><circle cx="180" cy="56" r="34" stroke="#5ad1ff"/><ellipse cx="180" cy="56" rx="34" ry="10" stroke="#263150"/>' +
+    '<circle cx="298" cy="56" r="34" stroke="#a98bff" stroke-dasharray="3 4"/></g>' +
+    '<text x="298" y="62" fill="#a98bff" font-size="18" text-anchor="middle" font-family="sans-serif">?</text>' +
+    '<g ' + FS + ' fill="#9aa7c2" text-anchor="middle"><text x="62" y="112">Círculo</text><text x="62" y="127" fill="#6be3a4">1D, sin extremos</text>' +
+    '<text x="180" y="112">Esfera</text><text x="180" y="127" fill="#5ad1ff">2D, sin borde</text>' +
+    '<text x="298" y="112">3-esfera</text><text x="298" y="127" fill="#a98bff">3D, no se dibuja</text></g></svg>';
+  figSVG(box, s, 'Un universo cerrado sería una 3-esfera: finito y sin borde, como la superficie de una esfera lo es en dos dimensiones.');
+}
+var _sH = sceneHiggs, _sF = sceneFinales, _sS = sceneSuper, _bT = buildTopo;
+sceneHiggs = function (b) { _sH(b); figHiggs(b); };
+sceneFinales = function (b) { _sF(b); figFinales(b); };
+sceneSuper = function (b) { _sS(b); figCono(b); };
+buildTopo = function (b) { _bT(b); figCurv(b); };
+var _a1 = sceneBH, _a2 = sceneHawking, _a3 = sceneBits, _a4 = sceneERE, _a5 = sceneGusano, _a6 = sceneCTC, _a7 = sceneBang, _a8 = sceneAlpha, _bT2 = buildTopo;
+sceneBH = function (b) { _a1(b); figBH(b); };
+sceneHawking = function (b) { _a2(b); figHawk(b); };
+sceneBits = function (b) { _a3(b); figBits(b); };
+sceneERE = function (b) { _a4(b); figERE(b); };
+sceneGusano = function (b) { _a5(b); figEmb(b); };
+sceneCTC = function (b) { _a6(b); figCTC(b); };
+sceneBang = function (b) { _a7(b); figLinea(b); };
+sceneAlpha = function (b) { _a8(b); figElec(b); };
+buildTopo = function (b) { _bT2(b); figS3(b); };
 
 /* ========== PENSAR: EL MÉTODO ========== */
 var XP = [
@@ -2706,7 +3063,7 @@ var XP = [
     id: 'gusanolab', tag: 'Gravedad cuántica', title: '¿Qué es un agujero de gusano en el laboratorio?',
     idea: '«Google creó un agujero de gusano en un ordenador cuántico.»',
     cons: 'En 2022 se envió un qubit por un circuito de 9 qubits cuya dinámica imita la de un gusano atravesable en un modelo de gravedad de dos dimensiones. Lo que se mide es que la información sale o no por el otro lado según el signo de una interacción: una asimetría, no un túnel en el espacio.',
-    sc: sceneGusano, scText: 'Mueve t₁. Compara la información que llega con el signo transmisor (μ = −12) y con el contrario (μ = +12).',
+    sc: sceneGusanoLab, scText: 'Mueve t₁. Compara la información que llega con el signo transmisor (μ = −12) y con el contrario (μ = +12).',
     q: '¿Qué se midió en el procesador?',
     opts: ['Un túnel real entre dos puntos del espacio', 'Que la información sale por un lado según el signo de una interacción', 'Gravedad cuántica en un laboratorio'], right: 1,
     kind: 'matiz', vt: 'El experimento y la simulación son comprobables (E y M); que sea un gusano gravitatorio es una lectura discutida (H)', lv: 'H',
@@ -3441,6 +3798,7 @@ makeIcon();
 var startTab = load('tab', 'mapa'), okTab = false, ti;
 for (ti = 0; ti < TABS.length; ti++) { if (TABS[ti].id === startTab) { okTab = true; } }
 showTab(okTab ? startTab : 'mapa');
+sgBoot();
 window.requestAnimationFrame(loop);
 })();
 </script>
